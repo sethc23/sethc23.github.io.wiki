@@ -9,8 +9,12 @@ layout: wiki
         <div class="ref-area ref-list-body">
                 {% for ref in site.data.wiki %}
                     <div class="bs-docs-section ref-area ref">
-                        
-                        <h{{ ref.header_val }} class="page-header" id="{{ ref.fpath | replace: '/','_' | replace: '.','' }}">{{ ref.title }}</h{{ ref.header_val }}>
+                        <hr>
+                        <h{{ ref.header_val }} class="page-header" 
+                        id="{{ ref.fpath | replace: '/','_' | replace: '.','' }}"
+                        >{{ ref.title }} <a href="/../edit/_edit/{{ ref.edit_path }}">
+                        <img style="height: 10px;" src="/static/css/pics/glyphicons/png/glyphicons-151-edit.png" >
+                        </a></h{{ ref.header_val }}>
 
                         {% assign ref_url = page.dir | remove_first: '/' | append: '/' | append: ref.fpath %}
                         
