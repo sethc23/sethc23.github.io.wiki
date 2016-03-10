@@ -2,32 +2,39 @@
 title: Wiki
 icon: glyphicon-book
 layout: wiki
+permalink: /wiki/
 ---
 
 <div id="index" class="container bs-docs-container row" style="margin-left: -30px">
     <div class="col-sm-9" id="all_ref_content" role="main">
         <div class="ref-area ref-list-body">
+                
+                {% assign wiki_pages = site.collections | where: "label", "wiki" | first %}
+
                 {% for ref in site.data.wiki %}
+                    
                     <div class="bs-docs-section ref-area ref">
                         <hr>
+
                         <h{{ ref.header_val }} class="page-header" 
                         id="{{ ref.fpath | replace: '/','_' | replace: '.','' }}"
                         >{{ ref.title }} <a href="/../edit/_edit/{{ ref.edit_path }}">
-                        <img style="height: 10px;" src="/static/css/pics/glyphicons/png/glyphicons-151-edit.png" >
+                        <img style="height: 10px;" src="/static/css/pics/glyphicons/png/glyphicons-edit.png" >
                         </a></h{{ ref.header_val }}>
 
-                        {% assign ref_url = page.dir | remove_first: '/' | append: '/' | append: ref.fpath %}
-                        
-                        {% for pg in site.pages %}
+                        {% for doc in wiki_pages.docs %}
 
-                            {% if ref_url == pg.path %}
-                                <div class='ref-content_md'>{{ pg.content | remove_first: '<hr>' | markdownify }}</div>
+                            {% if doc.path contains ref.fpath %}
+                                <div class='ref-content_md'>{{ doc.content | remove_first: '<hr>' | markdownify }}</div>
                             {% endif %}
 
                         {% endfor %}
 
                     </div>
+
                 {% endfor %}
+                
+                
         </div>
     </div>
     <div class="col-md-3" id="right_col_div" role="complementary">              
